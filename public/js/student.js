@@ -72,9 +72,8 @@
   });
 
   // ─── Sync state on (re)join ───────────────────────────────────────────────
-  socket.on('classroom-state', ({ boardContent, currentMedia }) => {
+  socket.on('classroom-state', ({ boardContent }) => {
     if (boardContent) updateBoard(boardContent);
-    if (currentMedia) showMedia(currentMedia);
   });
 
   // ─── Live Board ───────────────────────────────────────────────────────────

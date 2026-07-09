@@ -60,7 +60,6 @@ const DEFAULT_IMAGE_URL = 'https://picsum.photos/800/600';
 // ─── In-memory classroom state (no database) ──────────────────────────────
 const classroomState = {
   boardContent: '',
-  currentMedia: null,
   activeQuestion: null,
   quizSessionActive: false,
   connectedClients: { teacher: 0, student: 0 },
@@ -191,7 +190,6 @@ io.on('connection', (socket) => {
     // Send current classroom state to the joining client
     socket.emit('classroom-state', {
       boardContent: classroomState.boardContent,
-      currentMedia: classroomState.currentMedia,
       connectedClients: { ...classroomState.connectedClients },
     });
 
@@ -220,9 +218,9 @@ io.on('connection', (socket) => {
     }
 
     const mediaUrl = url || DEFAULT_IMAGE_URL;
-    classroomState.currentMedia = mediaUrl;
 
-    io.to(CLASSROOM_ROOM).emit('push-media', { url: mediaUrl });
+    // Students only — no persistence; media shows only on explicit push
+    socket.to(CLASSROOM_ROOM).emit('push-media', { url: mediaUrl });
     console.log(`[media] pushed ${mediaUrl}`);
   });
 

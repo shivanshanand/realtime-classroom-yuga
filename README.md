@@ -83,7 +83,7 @@ The server starts at **http://localhost:3000**
 | Event              | Direction        | Description                          |
 |--------------------|------------------|--------------------------------------|
 | `join-classroom`   | Client → Server  | Join as `teacher` or `student`       |
-| `classroom-state`  | Server → Client  | Sync board/media on join             |
+| `classroom-state`  | Server → Client  | Sync board content on join           |
 | `connection-status`| Server → All     | Updated client counts                |
 | `board-update`     | Teacher → Students | Live board content               |
 | `board-clear`      | Teacher → Students | Clear the board                  |

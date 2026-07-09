@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student View — Real-Time Classroom</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app student-app">
+    <header class="app-header">
+      <div class="header-left">
+        <h1>Student View</h1>
+        <a href="/" class="nav-link">← Home</a>
+      </div>
+      <div class="header-right">
+        <span id="connection-status" class="status-badge status-connecting">Connecting…</span>
+      </div>
+    </header>
+
+    <main class="student-main">
+      <!-- Live Board (mirrored) -->
+      <section class="panel board-panel">
+        <h2>Live Board</h2>
+        <div id="board-display" class="board-display">
+          <p class="empty-state">Waiting for teacher to start writing…</p>
+        </div>
+      </section>
+
+      <!-- Media Area -->
+      <section class="panel media-panel">
+        <h2>Shared Media</h2>
+        <div id="media-container" class="media-container">
+          <p class="empty-state">No media shared yet</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quiz Modal (student only) -->
+  <div id="quiz-modal" class="quiz-modal hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
+    <div class="quiz-modal-content">
+      <div class="quiz-modal-header">
+        <div class="quiz-header-text">
+          <span id="quiz-progress" class="quiz-progress"></span>
+          <h2 id="quiz-question">Quiz Question</h2>
+        </div>
+        <div id="quiz-timer" class="quiz-timer">15</div>
+      </div>
+
+      <form id="quiz-form">
+        <fieldset id="quiz-options" class="quiz-options">
+          <!-- Radio options injected by JS -->
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" id="quiz-submit-btn" class="btn btn-primary">Submit Answer</button>
+        </div>
+      </form>
+
+      <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+      <div id="quiz-result" class="quiz-result hidden"></div>
+    </div>
+  </div>
+
+  <div id="quiz-overlay" class="quiz-overlay hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

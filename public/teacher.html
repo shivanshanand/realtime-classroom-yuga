@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard — Real-Time Classroom</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app teacher-app">
+    <header class="app-header">
+      <div class="header-left">
+        <h1>Teacher Dashboard</h1>
+        <a href="/" class="nav-link">← Home</a>
+      </div>
+      <div class="header-right">
+        <span id="connection-status" class="status-badge status-connecting">Connecting…</span>
+        <span id="client-count" class="client-count">Students: 0</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Live Board Section -->
+      <section class="panel board-panel">
+        <div class="panel-header">
+          <h2>Live Board</h2>
+          <button id="clear-board-btn" class="btn btn-secondary btn-sm">Clear</button>
+        </div>
+        <p class="panel-desc">Type below — students see updates in real time.</p>
+        <textarea
+          id="board-input"
+          class="board-textarea"
+          placeholder="Start typing your lesson notes here…"
+          rows="10"
+        ></textarea>
+        <div class="preview-label">Preview (what students see):</div>
+        <div id="board-preview" class="board-preview"></div>
+      </section>
+
+      <!-- Actions Section -->
+      <section class="panel actions-panel">
+        <h2>Classroom Actions</h2>
+
+        <div class="action-block">
+          <h3>Media Push</h3>
+          <p>Push a sample image to all student screens instantly.</p>
+          <button id="push-image-btn" class="btn btn-primary">
+            Push Image
+          </button>
+        </div>
+
+        <div class="action-block">
+          <h3>Pop-up MCQ Quiz</h3>
+          <p id="quiz-desc">Send one question or run all questions in sequence.</p>
+          <div class="quiz-controls">
+            <select id="question-select" class="question-select" aria-label="Select question">
+              <option value="">Loading questions…</option>
+            </select>
+            <button id="send-question-btn" class="btn btn-accent" disabled>
+              Send Question
+            </button>
+            <button id="start-quiz-session-btn" class="btn btn-primary" disabled>
+              Start Full Quiz
+            </button>
+          </div>
+        </div>
+
+        <div class="action-block">
+          <h3>Quiz Responses</h3>
+          <ul id="quiz-responses" class="response-list">
+            <li class="empty-state">No submissions yet</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/teacher.js"></script>
+</body>
+</html>
